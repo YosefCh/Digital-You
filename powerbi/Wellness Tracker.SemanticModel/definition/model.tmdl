@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["public food_log"]
+annotation PBI_QueryOrder = ["public food_log","Daily totals"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -17,6 +17,7 @@ ref table 'public food_log'
 ref table DateTableTemplate_0932ced7-d2e7-41d2-9558-e6085b95c5a5
 ref table LocalDateTable_c7e311f0-a6d1-487b-b8a1-a4d97e7a2e51
 ref table LocalDateTable_8e316291-ed54-4f18-b474-641c33ea0bb0
+ref table 'Daily totals'
 
 ref cultureInfo en-US
 
