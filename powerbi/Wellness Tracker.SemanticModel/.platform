@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Wellness Tracker"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7f9ddcd6-f17c-4a10-bacc-2320d95109e5"
+  }
+}

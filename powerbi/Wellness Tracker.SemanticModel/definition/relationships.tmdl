@@ -1,0 +1,10 @@
+relationship c3b65bc8-3f29-473b-8624-790ab6d252cc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public food_log'.log_date
+	toColumn: LocalDateTable_c7e311f0-a6d1-487b-b8a1-a4d97e7a2e51.Date
+
+relationship 73ce0c2c-4b94-4181-b950-36bc7b97c0dc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public food_log'.created_at
+	toColumn: LocalDateTable_8e316291-ed54-4f18-b474-641c33ea0bb0.Date
+

@@ -51,6 +51,23 @@ Schema definitions: `sql/Create_tables.sql`. Stress dropdown labels:
 `ui_functions.py`, in `ui_insert_stress`. Shared report CTEs: `_STRESS_CTES` in
 `queries.py`; they are assembled into SQL strings, not database views or tables.
 
+## Daily totals line chart
+
+Run the **Daily totals line chart** cell in `pseudocode.ipynb`, after the test
+query cells. It defines `plot_daily_totals` and draws calories by default:
+
+```python
+plot_daily_totals("calories")
+plot_daily_totals("sleep")
+plot_daily_totals("exercise minutes", start_date="2026-11-01", end_date="2026-11-22")
+```
+
+The cell uses `postgres.run_select(queries.daily_wellness_factors)` and
+Matplotlib. It also accepts `activity_minutes`, `protein`, `carbs`, `net_carbs`,
+`fat`, and `fiber`. Dates are inclusive; missing or incomplete daily values
+appear as gaps. Sleep is measured in hours using the longest valid session per
+wake date, after subtracting interruptions, matching the correlation reports.
+
 ## Stress and activity reports
 
 | Query name | What it answers |
