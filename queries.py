@@ -127,7 +127,11 @@ ORDER BY l.log_date DESC
 
 
 def full_day_summary(log_date):
-    """Return food, exercise, and activity rows for one date."""
+    """Return daily logs, with sleep for this and the next local wake date.
+
+    Night before ends on log_date; Night after ends on log_date + 1.
+    Use the longest valid session per wake date, minus interruptions.
+    """
     log_date = Date.fromisoformat(str(log_date)).isoformat()
     return f"""
 WITH params AS (
@@ -268,33 +272,25 @@ stress AS (
 sleep_nights AS (
     SELECT
         'Night before'::text AS name,
-        CASE
-            WHEN EXISTS (
-                SELECT 1
-                FROM sleep_log l
-                JOIN params p ON l.log_date = p.log_date - 1
-                WHERE EXTRACT(HOUR FROM l.bedtime) >= 20
-            )
-                THEN p.log_date - 1
-            ELSE p.log_date
-        END AS night_date
+        p.log_date AS wake_date
     FROM params p
 
     UNION ALL
 
     SELECT
         'Night after'::text AS name,
-        CASE
-            WHEN EXISTS (
-                SELECT 1
-                FROM sleep_log l
-                JOIN params p ON l.log_date = p.log_date
-                WHERE EXTRACT(HOUR FROM l.bedtime) >= 20
-            )
-                THEN p.log_date
-            ELSE p.log_date + 1
-        END AS night_date
+        p.log_date + 1 AS wake_date
     FROM params p
+),
+sleep_sessions AS (
+    SELECT
+        l.*,
+        (l.wake_time AT TIME ZONE 'America/Indiana/Indianapolis')::date AS wake_date,
+        EXTRACT(EPOCH FROM (l.wake_time - l.bedtime)) / 60 AS minutes_in_bed,
+        EXTRACT(EPOCH FROM (l.wake_time - l.bedtime)) / 60
+            - COALESCE(l.total_interruption_minutes, 0) AS sleep_minutes
+    FROM sleep_log l
+    WHERE l.bedtime IS NOT NULL AND l.wake_time IS NOT NULL
 ),
 ranked_sleep AS (
     SELECT
@@ -305,22 +301,18 @@ ranked_sleep AS (
         l.interruptions,
         l.total_interruption_minutes,
         l.notes,
-        ROUND(
-            EXTRACT(EPOCH FROM (l.wake_time - l.bedtime)) / 60
-            - COALESCE(l.total_interruption_minutes, 0)
-        )::int AS total_minutes,
+        ROUND(l.sleep_minutes)::int AS total_minutes,
         ROW_NUMBER() OVER (
             PARTITION BY n.name
             ORDER BY
-                CASE
-                    WHEN EXTRACT(HOUR FROM l.bedtime) >= 20 THEN 1
-                    ELSE 2
-                END,
-                l.bedtime DESC
+                l.minutes_in_bed DESC,
+                l.bedtime DESC,
+                l.sleep_log_id DESC
         ) AS row_num
     FROM sleep_nights n
-    JOIN sleep_log l
-        ON l.log_date = n.night_date
+    JOIN sleep_sessions l
+        ON l.wake_date = n.wake_date
+    WHERE l.minutes_in_bed > 0 AND l.sleep_minutes >= 0
 ),
 sleep AS (
     SELECT

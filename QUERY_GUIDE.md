@@ -51,6 +51,21 @@ Schema definitions: `sql/Create_tables.sql`. Stress dropdown labels:
 `ui_functions.py`, in `ui_insert_stress`. Shared report CTEs: `_STRESS_CTES` in
 `queries.py`; they are assembled into SQL strings, not database views or tables.
 
+## Daily summary and sleep nights
+
+Run `postgres.display_query(queries.full_day_summary("2026-12-04"))` to see the
+day's logs. Sleep uses actual wake dates in America/Indiana/Indianapolis time:
+**Night before** wakes on the selected date; **Night after** wakes the next day.
+For December 4, a session starting at 1:30 AM on December 4 is Night before,
+while one starting at 11:00 PM and ending December 5 is Night after. Both can
+have the same `log_date` without being confused.
+
+As in the other sleep reports, each wake date uses the longest valid completed
+session, with interruption minutes subtracted. Shorter naps are not added.
+Missing nights are omitted; the query does not substitute a nearby night's
+sleep. Reload `queries` and re-run any `from queries import full_day_summary`
+statement in an open notebook before running the updated summary.
+
 ## Daily totals line chart
 
 Run the **Daily totals line chart** cell in `pseudocode.ipynb`, after the test
