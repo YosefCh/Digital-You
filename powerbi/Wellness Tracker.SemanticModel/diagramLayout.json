@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 0,
-            "y": 0
+            "y": 25
           },
           "nodeIndex": "public food_log",
           "nodeLineageTag": "8af613f0-f8c0-424d-862c-a412d234452c",
@@ -24,12 +24,38 @@
         {
           "location": {
             "x": 284,
-            "y": 12
+            "y": 37
           },
           "nodeIndex": "Daily totals",
           "nodeLineageTag": "44b2a245-6197-5396-87d5-d31ff96b74a6",
           "size": {
             "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902,
+            "y": 11
+          },
+          "nodeIndex": "Exercise daily",
+          "nodeLineageTag": "405ea7b4-b86c-5329-95d5-85ad0b9a3af0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618,
+            "y": 59
+          },
+          "nodeIndex": "Report dates",
+          "nodeLineageTag": "2d27863a-038c-5f04-8b89-cd6d56993d9b",
+          "size": {
+            "height": 104,
             "width": 234
           },
           "zIndex": 0

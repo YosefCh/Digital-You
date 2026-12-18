@@ -1,0 +1,26 @@
+table 'Report dates'
+	lineageTag: 2d27863a-038c-5f04-8b89-cd6d56993d9b
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: MMM d, yyyy
+		lineageTag: c96e49be-e57a-5765-b1cc-aa28c962c6d2
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Report dates' = m
+		mode: import
+		source =
+				let
+				    Source = #"Daily totals",
+				    Dates = Table.Distinct(Table.SelectColumns(Source, {"Date"})),
+				    Typed = Table.TransformColumnTypes(Dates, {{"Date", type date}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

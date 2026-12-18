@@ -8,3 +8,11 @@ relationship 73ce0c2c-4b94-4181-b950-36bc7b97c0dc
 	fromColumn: 'public food_log'.created_at
 	toColumn: LocalDateTable_8e316291-ed54-4f18-b474-641c33ea0bb0.Date
 
+relationship a437433f-5c97-43ab-82cf-8bc9a10f053c
+	fromColumn: 'Daily totals'.Date
+	toColumn: 'Report dates'.Date
+
+relationship fcfbc789-c5d4-411d-a5f7-a7f16d4148d0
+	fromColumn: 'Exercise daily'.Date
+	toColumn: 'Report dates'.Date
+
