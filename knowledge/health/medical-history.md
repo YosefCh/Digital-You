@@ -10,6 +10,12 @@ Record health history that is relevant to your wellness questions. Include the d
 | --- | --- | --- | --- |
 | [Date or period] | [User-supplied details] | [Source and status] | [Context] |
 
+## Family health history
+
+| Relationship | Condition or pattern | Age or period, if known | Source or uncertainty |
+| --- | --- | --- | --- |
+| [Relationship] | [User-supplied details] | [Age or period] | [Details] |
+
 ## Guidance and follow-up
 
 - Relevant guidance already received and when [Details]

@@ -1,5 +1,22 @@
 # Analyzing wellness data
 
+## Examples of choosing sources
+
+For a direct lookup, retrieve the records that answer it. For questions about causes, recurring patterns, or priorities, skim the Profile, Health, and Habits indexes and select the sources most likely to explain the change or affect the next step. Consider recent schedule changes, relevant personal or family history, supplement or medication timing, and the user's goals. Use clues from one source to decide which other sources to open. Search the wellness chat index for a matching episode when earlier discussions could help.
+
+Read relevant [log notes](../database/schema.md#notes-in-the-logs) alongside numeric records. A note can give a date to a change in routine, describe how an activity felt, or suggest another source to check. Use the dates and logs relevant to the question. When a combo's ingredients repeat the same note or a report repeats it for several stress ratings from one entry, count it as one observation. Distinguish what the user wrote from any association you calculate.
+
+| Question | Sources to use |
+| --- | --- |
+| What did I log for lunch yesterday? | Query `food_log` and `food` for the date and meal. Include relevant meal notes when they clarify the entry. |
+| I felt overwhelmed again this week. What seemed to help last time? | Start with the private mental-wellness notes and use the [wellness chat index](../chats/index.md) to find the earlier discussion. Query recorded stress by source and overnight sleep by wake date for this week. Read stress, sleep, or activity notes for the relevant dates for context about triggers or things the user tried. If the earlier episode has dates, check those records too. |
+| Could a change in my routine be related to higher stress? | Read the private lifestyle-and-routine file for the timing of the change. Query stress before and after that date and check relevant notes or measurements in the activity, exercise, and sleep logs. Compare coverage as well as trends. |
+| I keep feeling worse after family visits. What might be connected? | Use mental-wellness observations, relevant family circumstances in the profile, and matching chats. Compare recorded family stress and sleep around dated visits when dates are available. Consider family medical history from the private medical-history file when a specific symptom or known condition makes it relevant. |
+| My sleep has changed. What should I look at? | Compare recorded sleep by wake date with the timing of routine and supplement changes. Check sleep notes and stress ratings for context around the same dates. Treat a shared change in timing as a hypothesis and explain what could help distinguish it from other explanations. |
+| What should I focus on this month? | Read the private goals and lifestyle files and compare current goals with the relevant logs. Check habits, preferences, and health limitations that could affect what is realistic. Explain which goal or feasible routine change you would prioritize and why. |
+
+The lifestyle-and-routine file describes the schedule and changes the user has shared. Use the database for recorded activity, exercise, sleep, and stress. Keep the user's account of what helped separate from any pattern you find in the logs.
+
 ## Define the comparison
 
 - Identify the measures, units, and dates the user is asking about. Spell out the date range for relative periods such as last month. Apply the same definition and time basis across periods.

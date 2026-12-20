@@ -24,4 +24,6 @@ Use `run_select` with known read-only queries. A successful SELECT with zero row
 
 `run_select` accepts a SQL string and has no parameter argument or read-only transaction setting of its own. For custom queries with values supplied by the user, use `get_connection()`, set `connection.set_session(readonly=True)` before the first statement, and pass values through `cursor.execute(sql, params)`. Close the connection when finished.
 
+When a report omits [log notes](schema.md#notes-in-the-logs), use a targeted SELECT on the source table. Retrieve `notes` with the date, record identifier, and relevant measurement. Limit the lookup to the logs and dates involved. For overnight sleep, use the session timestamps and Indianapolis wake date when aligning notes with daily sleep measures.
+
 Database administration and writing use other entry points in `postgres.py`, including `run_ddl_dml(query, params=None)`, `run_sql_file(file_path, database_name=DB_NAME)`, `initiate_database(database_name=DB_NAME)`, and `reset_database(database_name, action)`. Obtain explicit approval before modifying records. If a report needs to be saved, keep exports containing personal data under `knowledge/private/`.

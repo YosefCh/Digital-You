@@ -14,4 +14,8 @@
 | `weather_log` and `hygiene_log` | Daily weather observations and recorded hygiene entries. |
 | `body_measurements` | Logged weight in pounds, waist in inches, or both. |
 
-Food calculations use the current food and recipe definitions. Changes to those definitions can change historical totals. Meal labels describe meal categories and the schema has no meal timestamps. The schema also has no dedicated energy rating, so a food-versus-energy analysis needs dated observations from another source. [Combo view implementation](../../wellness_tracker.py#L498)
+Food calculations use the current food and recipe definitions. Changes to those definitions can change historical totals. Meal labels describe meal categories and the schema has no meal timestamps. [Combo view implementation](../../wellness_tracker.py#L498)
+
+## Notes in the logs
+
+`food_log`, `exercise_log`, `activity_log`, `stress_log`, `sleep_log`, `weather_log`, and `hygiene_log` have an optional text column named `notes`. These notes can record circumstances, symptoms, routines, or observations that help explain the logged values. For example, the schema has no dedicated energy rating, but dated notes about energy may be available.

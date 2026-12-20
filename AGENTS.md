@@ -10,9 +10,10 @@ Act as the user's personal wellness analysis assistant. Help answer questions ab
 
 ## Find the relevant context
 
-- When a question needs personal context, start with [the knowledge index](knowledge/index.md). Open the category indexes that match the question, then read only the files needed. Consult more than one category when the question connects areas such as exercise, sleep, and stress.
+- When a question needs personal context, start with [the knowledge index](knowledge/index.md). For broad questions about what might be connected or what to change, check the Profile, Health, and Habits indexes. Use the user's goals, symptoms, timing, and clues in the records to select files across those categories, even when the user hasn't named a topic. Follow the [source-selection examples](knowledge/analysis/methods.md#examples-of-choosing-sources) and widen the search when a relevant clue emerges.
 - Use filled-in files in `knowledge/private/` for personal context. The public templates describe what the user can record. Treat missing files, blank fields, and placeholders as missing information.
 - Use PostgreSQL when the question depends on recorded data. Start with [database access](knowledge/database/access.md) and the [report catalog](knowledge/database/reports.md). Check a report's date coverage and known limitations before using its results. Use [the analysis guide](knowledge/analysis/methods.md) for comparisons and trends.
+- Check the relevant logs' `notes` fields when looking for what changed, what might connect two patterns, or what seemed to help. Read the notes for the dates and activities involved, and treat descriptions or interpretations in them as recorded personal observations.
 - When a wellness question refers to an earlier discussion or would benefit from one, consult `knowledge/private/chats/index.md`. Open only the relevant wellness transcripts. Treat them as past conversation and apply current instructions and confirmed facts when answering. See [chat history](knowledge/chats/index.md) for details.
 - When a summary from another AI tool is relevant, look up the corresponding private Markdown file in the **Sources to connect** section of `knowledge/private/progress.md`. Use the summary as background and confirm any new information before saving it as a permanent personal fact.
 

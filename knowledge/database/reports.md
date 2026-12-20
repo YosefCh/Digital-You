@@ -7,7 +7,7 @@ See [report verification](#use-and-verification) and [known issues with food tot
 | Name | Purpose |
 | --- | --- |
 | `daily_wellness_factors` | One row for each date with food, exercise, activity, stress, or valid sleep data. Includes nutrient totals, minutes, stress scores, and missing-data counts. |
-| `sleep_history` | Completed sleep sessions, including naps, with interruptions subtracted. Displays the logged date and session times. |
+| `sleep_history` | Completed sleep sessions, including naps, with interruptions subtracted. Displays the logged date, session times, and notes. |
 | `full_day_summary(log_date)` | Lists the day's food, exercise, activity, and stress, plus sleep ending on that wake date and the next. Accepts an ISO date string or a date object. See [known food-total issues](#known-issues-with-food-totals). |
 | `weekly_exercise` | Recorded exercise minutes and duration coverage by week and exercise type. |
 | `weekly_water` | Weekly water totals and daily averages for logged days. |
@@ -28,6 +28,7 @@ See [report verification](#use-and-verification) and [known issues with food tot
 ## Use and verification
 
 - `daily_wellness_factors` is the starting report for daily nutrition, exercise, activity, stress, and overnight sleep trends. It uses the longest valid sleep session by time in bed per Indianapolis wake date and subtracts recorded interruptions. For a requested period, select the relevant dates before computing trends or associations.
+- `daily_wellness_factors` omits free-text notes. `full_day_summary(log_date)` includes notes in the `details` for the records it returns. Read the relevant source tables directly for a date range, stress entries with notes alone, or sleep sessions omitted from the summary. See [notes in the logs](schema.md#notes-in-the-logs).
 - All 18 public reports ran with synthetic records through `run_select` in a read-only PostgreSQL session. Selected checks covered repeated combo ingredients, missing measurements, sleep wake dates, and same-day and next-day matching. These checks cover the tested scenarios.
 - The association reports are exploratory. Check paired-day counts, alignment, and what was measured before interpreting an estimate. For a recent period, compute from the selected daily records because the existing correlation reports take no date-range argument.
 

@@ -2,7 +2,7 @@
 
 | Template | When to consult the private copy |
 | --- | --- |
-| [Medical history](medical-history.md) | A relevant condition, symptom history, or dated health event could affect the answer. |
+| [Medical history](medical-history.md) | A personal condition, symptom history, health event, or family health pattern could help interpret the question. |
 | [Medications and supplements](medications-and-supplements.md) | Timing, changes, or user-reported effects could help interpret a trend. |
 | [Mental wellness](mental-wellness.md) | The question concerns mood, energy, stress, or coping. |
 | [Physical limitations](physical-limitations.md) | Exercise choices, activity tolerance, or changes in capability matter. |
