@@ -9,6 +9,7 @@ Start here when a question depends on personal context or recorded wellness data
 | [Habits](habits/index.md) | Sleep, nutrition, and exercise preferences, goals, and history | Questions about daily behavior or links between habits |
 | [Database](database/index.md) | Schema, PostgreSQL access, and existing reports | Actual logged values, historical records, and report selection |
 | [Analysis](analysis/index.md) | Methods for describing trends, comparing periods, and interpreting associations | Questions about changes, goal progress, or relationships between measures |
+| [Wellness chat history](chats/index.md) | How to save and find private wellness transcripts | When an earlier wellness discussion or observation would help answer the question |
 
 ## Where to keep personal information
 
@@ -16,4 +17,4 @@ The profile, health, and habits folders contain blank templates. To start fillin
 
 Open the matching private file when it exists. Report missing context when the private copy or the relevant field is blank. To add a topic, create a blank template in its category, link it from that category's index, and use the same relative path for the private copy.
 
-Use `knowledge/private/progress.md` to track which templates are ready, which are still being filled in, and which personal sources you want to connect later.
+Use `knowledge/private/progress.md` to track which templates are ready, which are still being filled in, and which personal sources you want to connect later. For reviewed summaries from other AI tools, find the private Markdown file listed under **Sources to connect**.
