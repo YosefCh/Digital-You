@@ -1,0 +1,17 @@
+# Wellness knowledge index
+
+Start here when a question depends on personal context or recorded wellness data. Follow the relevant category indexes to the individual files and reports.
+
+| Category | What it contains | When to consult it |
+| --- | --- | --- |
+| [Profile](profile/index.md) | Background, routine, preferences, and short- and long-term goals | Personal context, advice preferences, and comparisons with goals |
+| [Health](health/index.md) | Medical history, medications and supplements, mental wellness, and physical limitations | Health constraints or changes that could affect the interpretation of a pattern |
+| [Habits](habits/index.md) | Sleep, nutrition, and exercise preferences, goals, and history | Questions about daily behavior or links between habits |
+| [Database](database/index.md) | Schema, PostgreSQL access, and existing reports | Actual logged values, historical records, and report selection |
+| [Analysis](analysis/index.md) | Methods for describing trends, comparing periods, and interpreting associations | Questions about changes, goal progress, or relationships between measures |
+
+## Where to keep personal information
+
+The profile, health, and habits folders contain blank templates. To start filling one in, copy it into the matching folder under `knowledge/private/`. For example, copy `knowledge/habits/sleep.md` to `knowledge/private/habits/sleep.md`. Edit the private copy. This folder stays in the Wellness Tracker workspace on OneDrive and is excluded from Git.
+
+Open the matching private file when it exists. Report missing context when the private copy or the relevant field is blank. To add a topic, create a blank template in its category, link it from that category's index, and use the same relative path for the private copy.
