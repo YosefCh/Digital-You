@@ -15,3 +15,5 @@ Start here when a question depends on personal context or recorded wellness data
 The profile, health, and habits folders contain blank templates. To start filling one in, copy it into the matching folder under `knowledge/private/`. For example, copy `knowledge/habits/sleep.md` to `knowledge/private/habits/sleep.md`. Edit the private copy. This folder stays in the Wellness Tracker workspace on OneDrive and is excluded from Git.
 
 Open the matching private file when it exists. Report missing context when the private copy or the relevant field is blank. To add a topic, create a blank template in its category, link it from that category's index, and use the same relative path for the private copy.
+
+Use `knowledge/private/progress.md` to track which templates are ready, which are still being filled in, and which personal sources you want to connect later.

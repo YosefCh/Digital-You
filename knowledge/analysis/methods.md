@@ -32,3 +32,18 @@ Identify the source, period, units, and key coverage counts. Use these labels wh
 | Recommendation | A proposed action tied to the user's goals, preferences, and relevant constraints. |
 
 State which information is missing, which results are provisional, and how those gaps affect the conclusion.
+
+## Response footer
+
+End every response with **Basis**, followed by the sources and steps that shaped the answer. Use one short line for simple replies and a few lines when the analysis has more than one source or step.
+
+- **Knowledge** · Give the exact repository-relative path of each file consulted and which category it came from. State what it supplied, such as a goal, health context, or report instructions. For private files, use the filename and its role in the answer.
+- **Database** · Name the query or report actually run and give the date range and important filters. For custom SQL, name the relevant tables and what was selected. Include counts or missing records when they affect the result. If you consulted database documentation without running a query, say that in the footer.
+- **Other sources** · Identify any notebook, project file, external source, or conversation detail that materially informed the answer.
+- **Method** · Give enough detail to reproduce the result when applicable. Include the comparison, calculation or selection rule, and the assumption or data gap that changed the answer.
+
+For a conversation-only reply, use **Basis** · Conversation only.
+
+Example format for a sleep trend using both personal context and recorded data.
+
+> **Basis** · Knowledge [file path and category] for [relevant context]. Database [report], [start date] to [end date]. Method [comparison and how gaps were handled], using [coverage count].
