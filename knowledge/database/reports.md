@@ -6,12 +6,12 @@ The names below are defined in [queries.py](../../queries.py). Report strings ha
 | --- | --- |
 | `daily_wellness_factors` | One row for each date with food, exercise, activity, stress, or valid sleep data. Includes nutrient totals, minutes, stress scores, and missing-data counts. |
 | `sleep_history` | Completed sleep sessions, including naps, with interruptions subtracted. Displays the logged date and session times. |
-| `full_day_summary(log_date)` | Lists the day's food, exercise, activity, and stress, plus sleep ending on that wake date and the next. Accepts an ISO date string or a date object. See the food-total caveat below. |
+| `full_day_summary(log_date)` | Lists the day's food, exercise, activity, and stress, plus sleep ending on that wake date and the next. Accepts an ISO date string or a date object. |
 | `weekly_exercise` | Recorded exercise minutes and duration coverage by week and exercise type. |
 | `weekly_water` | Weekly water totals and daily averages for logged days. |
-| `all_food_data` | Food log detail with serving and calorie information. See the food-total caveat below. |
-| `food_one_day(date)` | Meal-level nutrient totals for a date. Supply a validated ISO date. See the food-total caveat below. |
-| `total_calories_by_day` | Daily calorie totals. See the food-total caveat below. |
+| `all_food_data` | Food log detail with serving and calorie information. |
+| `food_one_day(date)` | Meal-level nutrient totals for a date. Supply a validated ISO date. |
+| `total_calories_by_day` | Daily calorie totals. |
 | `stress_trends` | Daily stress labels and trailing seven-calendar-day averages by source. |
 | `weekly_stress_summary` | Stress scores, high-stress counts, and scoring coverage by week and source. |
 | `weekly_activity_breakdown` | Weekly recorded activity minutes, shares, and coverage by activity. |
@@ -27,7 +27,7 @@ The names below are defined in [queries.py](../../queries.py). Report strings ha
 
 - `daily_wellness_factors` is the starting report for daily nutrition, exercise, activity, stress, and overnight sleep trends. It uses the longest valid sleep session by time in bed per Indianapolis wake date and subtracts recorded interruptions. For a requested period, select the relevant dates before computing trends or associations.
 - All 18 public reports ran with synthetic records through `run_select` in a read-only PostgreSQL session. Selected checks covered repeated combo ingredients, missing measurements, sleep wake dates, and same-day and next-day matching. These checks cover the tested scenarios.
-- For food totals, use `daily_wellness_factors` as the starting point and check `unresolved_food_entries`. The fixture audit reproduced overcounting in `all_food_data`, `food_one_day`, `total_calories_by_day`, and the food section of `full_day_summary`. It also reproduced a partial food subtotal in `full_day_summary` when a recipe was missing. Treat those totals as unreliable until the food calculations are reviewed.
+- Food reports match combo ingredients by recipe name and food ID. A standalone food contributes its logged quantity once. If a logged ingredient lacks a defined recipe portion, its calorie value and the affected meal or day total are blank. Check `unresolved_food_entries` in `daily_wellness_factors` for the daily count. Detail reports round each entry, and meal and daily aggregate reports round their own totals, so small differences can occur.
 - The association reports are exploratory. Check paired-day counts, alignment, and what was measured before interpreting an estimate. For a recent period, compute from the selected daily records because the existing correlation reports take no date-range argument.
 
 Possible later additions include a date-range helper for the existing daily metrics and a structured way to record energy if the user wants to compare it with food intake.
