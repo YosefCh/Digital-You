@@ -4,6 +4,8 @@
 
 For a direct lookup, retrieve the records that answer it. For questions about causes, recurring patterns, or priorities, skim the Profile, Health, and Habits indexes and select the sources most likely to explain the change or affect the next step. Consider recent schedule changes, relevant personal or family history, supplement or medication timing, and the user's goals. Use clues from one source to decide which other sources to open. Search the wellness chat index for a matching episode when earlier discussions could help.
 
+Follow the [knowledge index](../index.md#where-to-keep-personal-information) for file selection. Prefer the matching private index or topic file. Use the public copy for navigation or template guidance when the private copy is missing, and report any personal context you still lack.
+
 Read relevant [log notes](../database/schema.md#notes-in-the-logs) alongside numeric records. A note can give a date to a change in routine, describe how an activity felt, or suggest another source to check. Use the dates and logs relevant to the question. When a combo's ingredients repeat the same note or a report repeats it for several stress ratings from one entry, count it as one observation. Distinguish what the user wrote from any association you calculate.
 
 | Question | Sources to use |
