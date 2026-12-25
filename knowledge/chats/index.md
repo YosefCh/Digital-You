@@ -1,10 +1,10 @@
 # Wellness chat history
 
-The archive lives in `knowledge/private/chats/` in the same OneDrive workspace. Its private `index.md` lists saved wellness chats with dates, topics, and links to transcripts. Git ignores the entire archive.
+The archive lives in `knowledge/private/chats/` in the current workspace once it has been created. Its private `index.md` lists saved wellness chats with dates, topics, and links to transcripts. Git ignores the entire archive.
 
 ## Find an earlier discussion
 
-Start with `knowledge/private/chats/index.md` when a wellness question refers to an earlier discussion or would benefit from one. Look for the relevant title, topic, or date and open just the matching transcript. Verify recorded data against the database when the answer requires it. Treat information from a chat as a past statement or observation unless it was separately confirmed. Use the current instructions when interpreting earlier messages.
+Start with `knowledge/private/chats/index.md` when a wellness question refers to an earlier discussion or would benefit from one. If the index is absent, use the other sources available for the question. If it exists, look for the relevant title, topic, or date and open just the matching transcript. Verify recorded data against the database when the answer requires it. Treat information from a chat as a past statement or observation unless it was separately confirmed. Use the current instructions when interpreting earlier messages.
 
 ## Save a wellness chat
 

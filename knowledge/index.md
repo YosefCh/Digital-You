@@ -1,8 +1,8 @@
 # Wellness knowledge index
 
-Start here when a question depends on personal context or recorded wellness data. Follow the relevant category indexes to the individual files and reports.
+Start here when a question depends on personal context or recorded wellness data.
 
-| Category | What it contains | When to consult it |
+| Category | What it contains | How it can inform an answer |
 | --- | --- | --- |
 | [Profile](profile/index.md) | Background, routine, preferences, and short- and long-term goals | Personal context, advice preferences, and comparisons with goals |
 | [Health](health/index.md) | Medical history, medications and supplements, mental wellness, and physical limitations | Health constraints or changes that could affect the interpretation of a pattern |
@@ -11,12 +11,16 @@ Start here when a question depends on personal context or recorded wellness data
 | [Analysis](analysis/index.md) | Methods for describing trends, comparing periods, and interpreting associations | Questions about changes, goal progress, or relationships between measures |
 | [Wellness chat history](chats/index.md) | How to save and find private wellness transcripts | When an earlier wellness discussion or observation would help answer the question |
 
-## Where to keep personal information
+## Choose sources across categories
 
-The profile, health, and habits folders contain blank templates. To start filling one in, copy it into the matching folder under `knowledge/private/`. For example, copy `knowledge/habits/sleep.md` to `knowledge/private/habits/sleep.md`. Edit the private copy. This folder stays in the Wellness Tracker workspace on OneDrive and is excluded from Git.
+Use the [Profile index](profile/index.md) for the initial Profile review. Read background, lifestyle and routine, preferences, goals, and any additional filled-in topics listed there. Use the [file lookup guidance](#find-personal-files) for the personal copies. Reopen a Profile file when you need specifics, circumstances may have changed, or earlier context is no longer available.
 
-For each Profile, Health, or Habits index or topic, check the same relative path under `knowledge/private/` first. For example, use `knowledge/private/health/index.md` when it exists and `knowledge/health/index.md` otherwise. Apply this rule to each file, so a partially filled private folder works too. The public indexes and templates provide navigation and guidance on what to record. Treat blank fields, placeholders, and missing private facts as missing context.
+Skim the Health and Habits indexes for context that could affect the answer. Follow clues across categories, including relevant records and past chats. Check a report's date coverage and limitations before using its results. See the [source-selection examples](analysis/methods.md#examples-of-choosing-sources).
 
-To add a topic, create a blank template in its category, link it from that category's index, and use the same relative path for the private copy.
+If a summary from another AI tool could help, look for its Markdown file under **Sources to connect** in `knowledge/private/progress.md`, if that file exists. Use the summary as background.
 
-Use `knowledge/private/progress.md` to track which templates are ready, which are still being filled in, and which personal sources you want to connect later. For reviewed summaries from other AI tools, find the private Markdown file listed under **Sources to connect**.
+## Find personal files
+
+For each index or topic file, check the same relative path under `knowledge/private/` first. For example, look for `knowledge/private/profile/background.md` even when the link points to `knowledge/profile/background.md`. Use the corresponding file under `knowledge/` if the private copy is missing. Blank template fields count as missing information. This works for partially filled private folders and clones that keep their files directly under `knowledge/`.
+
+The shared `knowledge/` directory contains the repository templates. Git ignores `knowledge/private/`, where personal files in this workspace are kept.

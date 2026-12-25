@@ -22,4 +22,4 @@ Record overall priorities and how you want to measure progress. Keep past versio
 - Previous target, date changed, and reason [Details]
 - Baseline period for comparison [Date range or pending]
 
-Use the matching private file under `knowledge/private/habits/` for detailed sleep, nutrition, or exercise targets. Refer to that target here when it also supports a broader goal.
+Use the matching habit file under `knowledge/habits/` or `knowledge/private/habits/` for detailed sleep, nutrition, or exercise targets. Refer to that target here when it also supports a broader goal.
